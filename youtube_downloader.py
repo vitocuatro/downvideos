@@ -24,10 +24,13 @@ VIDEOS_DIR.mkdir(exist_ok=True)
 
 mcp = FastMCP(
     "youtube-downloader",
-    host="127.0.0.1",
-    port=8000,
+    host="0.0.0.0",
     streamable_http_path="/mcp",
 )
+
+# ... tus tools ...
+
+app = mcp.streamable_http_app()
 
 
 def _download(url: str) -> str:
